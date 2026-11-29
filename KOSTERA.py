@@ -187,17 +187,21 @@ def minta_tanggal_dari_bulan(bulan):
         return f"{hari:02d}-{nomor_bulan:02d}-{tahun}"
 
 def pilih_angka(jumlah):
-    ketik = input('Pilih nomor (0 untuk batal): ')
-    if not ketik.isdigit():
-        print('Masukkan angka yang benar.')
-        return -1
-    nomor = int(ketik)
-    if nomor == 0:
-        return -1
-    if nomor < 1 or nomor > jumlah:
-        print('Nomor tidak tersedia.')
-        return -1
-    return nomor - 1
+    while True:
+        ketik = input('Pilih nomor (0 untuk batal): ').strip()
+        if ketik == '':
+            print('Input tidak boleh kosong! Coba lagi:')
+            continue
+        if not ketik.isdigit():
+            print('Masukkan angka yang benar. Coba lagi:')
+            continue 
+        nomor = int(ketik)
+        if nomor == 0:
+            return -1  
+        if nomor < 1 or nomor > jumlah:
+            print('Nomor tidak tersedia. Coba lagi:')
+            continue  
+        return nomor - 1
 
 def tampilkan_data(data, kolom):
     if len(data) == 0:
@@ -497,36 +501,8 @@ def MenuTagihan_Admin():
             penghuni = user[user['Role'] == 'penghuni']
             kamar = bacakan('data_KAMAR.csv')
             
-            while True:
-                bulan = bulan = minta_bulan().strip()
-                if bulan == '':
-                    print('Bulan tidak valid. Tidak boleh kosong!')
-                    continue
-                pecah = bulan.split()
-                if len(pecah) != 2:
-                    print('Bulan tidak valid! Format harus "Nama bulan + Tahun", contoh: November 2026')
-                    continue
-                nama_bulan, tahun = pecah[0].capitalize(), pecah[1]
-                if nama_bulan not in minta_bulan:
-                    print('Bulan tidak valid. Nama bulan salah! Contoh: Januari, Februari, ... Desember')
-                    continue
-                if not tahun.isdigit() or len(tahun) != 4:
-                    print('Bulan tidak valid. Tahun harus 4 angka! Contoh: 2026')
-                    continue
-                bulan = f'{nama_bulan} {tahun}'
-                break
-
-            while True:
-                jatuh_tempo = minta_tanggal_dari_bulan(bulan).strip()
-                if jatuh_tempo == '':
-                    print('Tanggal tidak valid. Tidak boleh kosong!')
-                    continue
-                try:
-                    date.strptime(jatuh_tempo, '%d-%m-%Y')
-                    break
-                except ValueError:
-                    print('Tanggal tidak valid. Format harus dd-mm-yyyy dan tanggalnya harus ada! Contoh; 10-11-2026')
-                    continue
+            bulan = minta_bulan()
+            jatuh_tempo = minta_tanggal_dari_bulan(bulan)
 
             buat = 0
             for _, orang in penghuni.iterrows():
@@ -592,8 +568,8 @@ def bikin_aduan(username, nama):
     data = bacakan('data_PENGADUAN.csv')
     data.loc[len(data)] = [bikin_id(data, 'ID_Pengaduan', 'P'), nama, akun['No_Kamar'], fasilitas, deskripsi, date.today().strftime('%d-%m-%Y'), 'Menunggu']
     simpan_data(data, 'data_PENGADUAN.csv')
-    print('Aduan berhasil dibuat! Status: Menunggu')
-    print('Cek di menu "Lihat Pengaduan Saya", aduanmu sudah muncul.')
+    print('Aduan berhasil dibuat! Harap tunggu')
+    print('Cek di menu "Lihat Pengaduan Saya"')
     enter_lanjut()
 
 def MenuPengaduan_Admin():
@@ -712,7 +688,7 @@ def pesan_Barang(username, nama):
     simpan_data(pesanan, 'data_PESANAN.csv')
     print('\nPesanan berhasil dibuat! Status: Menunggu Konfirmasi')
     print(f'Berikut total belanjaanmu ->> {rupiah(total)}')
-    print('Cek di menu "Lihat Pesanan Saya", pesananmu sudah muncul.')
+    print('Cek di menu "Lihat Pesanan Saya"')
     enter_lanjut()
 
 def MenuPesanan_Admin():
