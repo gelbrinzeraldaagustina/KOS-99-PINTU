@@ -355,7 +355,7 @@ def menu_Kamar():
             harga = minta_angka('Harga Sewa: ', minimal=1)
             kamar.loc[len(kamar)] = [nomor, tipe, str(harga), 'Kosong', '']
             simpan_data(kamar, 'data_KAMAR.csv'); print('Kamar baru berhasil ditambahkan')
-        if pilihan == '2':
+        elif pilihan == '2':
             nomor = pilih_angka(len(kamar))
             if nomor != -1:
                 print('Kosongkan/enter saja jika tidak ingin mengubah')
